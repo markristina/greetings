@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Add a subtle entrance for text lines
-    const elements = document.querySelectorAll('.image-frame, .title, .name, .message, .extra-message, .friendship-message, .divider, .sub-message, .footer');
+    const elements = document.querySelectorAll('.image-frame, .title, .name, .message, .extra-message, .friendship-message, .comfort-message, .divider, .sub-message, .footer');
     elements.forEach((el, index) => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
