@@ -1,0 +1,232 @@
+:root {
+    --matcha-dark: #2D4022;
+    --matcha-main: #859F3D;
+    --matcha-light: #ACD793;
+    --matcha-cream: #F6F5F2;
+    --matcha-soft: #E1F0DA;
+    --text-color: #1A5319;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--matcha-cream);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, var(--matcha-cream) 100%),
+                linear-gradient(45deg, var(--matcha-soft) 25%, transparent 25%);
+    background-size: 100% 100%, 50px 50px;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    perspective: 1000px;
+}
+
+.card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(45, 64, 34, 0.15);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--matcha-soft);
+    animation: cardAppear 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes cardAppear {
+    from { transform: translateY(50px) rotateX(-10deg); opacity: 0; }
+    to { transform: translateY(0) rotateX(0); opacity: 1; }
+}
+
+.matcha-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--matcha-main), var(--matcha-light));
+}
+
+.profile-section {
+    margin: 20px auto 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.image-frame {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(45deg, var(--matcha-main), var(--matcha-light));
+    box-shadow: 0 10px 25px rgba(133, 159, 61, 0.2);
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--matcha-main);
+    margin-bottom: 10px;
+}
+
+.name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: var(--matcha-dark);
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.message {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.extra-message {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.friendship-message {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: var(--matcha-main);
+    font-weight: 500;
+}
+
+.divider {
+    margin: 20px 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background-color: var(--matcha-light);
+}
+
+.leaf-icon {
+    font-size: 1.5rem;
+    margin: 0 15px;
+}
+
+.sub-message {
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--matcha-main);
+}
+
+.footer {
+    margin-top: 40px;
+}
+
+#celebrateBtn {
+    background-color: var(--matcha-main);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(133, 159, 61, 0.3);
+}
+
+#celebrateBtn:hover {
+    background-color: var(--matcha-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(133, 159, 61, 0.4);
+}
+
+#celebrateBtn:active {
+    transform: translateY(-1px);
+}
+
+/* Falling Leaves */
+.leaf {
+    position: fixed;
+    top: -50px;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 100;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .card {
+        padding: 30px 20px;
+    }
+
+    .name {
+        font-size: 2.8rem;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+}
